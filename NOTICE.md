@@ -8,6 +8,10 @@ Birding Wrapped uses third party data and artwork. Keep this notice, and the cre
 | Taxonomy (orders, families, scientific and English names) and IUCN categories | AviList v2026, with IUCN categories from BirdLife International via AviList | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Body mass | AVONET | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
+## Taxonomy version
+
+Species are matched to AviList v2026. eBird exports use the eBird/Clements names, so a species that one list changed very recently may not match. It is still counted, but can appear without a sticker or details. The Bird Family Tree page follows the 2025 eBird/Clements checklist instead (see its own notice).
+
 ## Changes made
 
 - `site/data/birds.json` is a compact index built from huashu-bird-sticker's `data/species.json` (selected fields only: scientific name, English name, order, family, sticker path, mass, habitat, migration, IUCN category). Build it with `node tools/build-data.mjs`.
