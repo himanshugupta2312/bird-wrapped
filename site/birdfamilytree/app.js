@@ -249,7 +249,7 @@ const have = list => list.filter(b => b.seen).length;
 const mine = () => birds.filter(b => b.seen);
 
 function crumbs() {
-  const items = [{ name: "All birds" }, ...focus];
+  const items = [{ name: "All species" }, ...focus];
   $("crumbs").replaceChildren(...items.flatMap((f, i) => {
     const b = el("button", f.name, { onclick: () => go(focus.slice(0, i)) });
     if (i === items.length - 1) b.setAttribute("aria-current", "location");
@@ -293,9 +293,9 @@ function highlights() {
   const stat = (part, whole, text) => [el("p", text), meter(part, whole)];
   const pct = x => `${Math.round(100 * x)}%`, num = x => x.toLocaleString("en");
   const out = [el("h2", `${num(list.length)} species`),
-    ...stat(list.length, birds.length, `${pct(list.length / birds.length)} of all ${num(birds.length)} species`),
+    ...stat(list.length, birds.length, `${pct(list.length / birds.length)} of the ${num(birds.length)} species on the checklist`),
     ...stat(seenFams, fams.length, `${pct(seenFams / fams.length)} of families (${seenFams} of ${fams.length})`),
-    ...stat(share, 1, `${pct(share)} of evolutionary history (branch length)`)];
+    ...stat(share, 1, `${pct(share)} of the tree's total branch length`)];
 
   out.push(el("h3", "Your loneliest birds"), el("p", "Longest time on a branch of their own"),
     rows([...list].sort((a, b) => length[b.node] - length[a.node]).slice(0, 5)
@@ -337,7 +337,8 @@ function panel(keepSheet) {   // keepSheet: refresh the details without opening 
   let out;
   if (!t && loaded) out = highlights();
   else if (!t) {
-    out = [el("h2", `${birds.length.toLocaleString("en")} species of birds`),
+    out = [el("h2", `${birds.length.toLocaleString("en")} species`),
+      el("p", "On the 2025 eBird/Clements checklist, which includes some extinct species"),
       el("p", "Add your eBird file to light up your birds, or hover and click to explore"),
       el("h3", "Orders, largest first"),
       rows([...orders.values()].sort((a, b) => b.list.length - a.list.length)
@@ -715,7 +716,7 @@ $("save").addEventListener("click", () => {
   // Dark bands keep the title and credit readable over the branches.
   g.fillStyle = "rgba(11,15,18,.92)"; g.fillRect(0, 0, c.width, 46 * dpr); g.fillRect(0, c.height - 30 * dpr, c.width, 30 * dpr);
   g.fillStyle = "#E5E7EB"; g.font = `600 ${18 * dpr}px Manrope, system-ui`;
-  const n = mine().length, where = focus.at(-1)?.name || "the tree of all birds";
+  const n = mine().length, where = focus.at(-1)?.name || "the bird family tree";
   g.fillText(n ? `My ${n.toLocaleString("en")} species · ${where}` : where, 16 * dpr, 30 * dpr);
   g.font = `${11 * dpr}px Manrope, system-ui`; g.fillStyle = "#9AA3AB";
   g.fillText("Tree: McTavish et al. 2025, CC BY 4.0 · names: eBird.org", 16 * dpr, c.height - 12 * dpr);

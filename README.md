@@ -16,7 +16,7 @@ Turn your eBird list into your year in birds, as story cards you can post on Ins
 
 ## Bird Family Tree
 
-The last card links to [/birdfamilytree/](https://birdwrapped.himanshugupta.art/birdfamilytree/), your list on the family tree of all birds (source: [birdfamilytree](https://github.com/himanshugupta2312/birdfamilytree)). It is copied into `site/birdfamilytree/` with `node tools/sync-tree.mjs`. Your file is kept in this browser only, so both pages can open it, and New file removes it.
+The last card links to [/birdfamilytree/](https://birdwrapped.himanshugupta.art/birdfamilytree/), your list on the bird family tree (source: [birdfamilytree](https://github.com/himanshugupta2312/birdfamilytree)). It is copied into `site/birdfamilytree/` with `node tools/sync-tree.mjs`. Your file is kept in this browser only, so both pages can open it, and New file removes it.
 
 ## Inputs
 

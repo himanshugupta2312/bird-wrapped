@@ -581,12 +581,12 @@ function buildLifeSlides(s, mark, spBirds) {
       <h2>Birds grouped by family</h2>
       <div class="globe">
         <iframe class="live" title="Your birds on a turning globe of the tree of life" tabindex="-1" loading="lazy" src="/birdfamilytree/?embed=1"></iframe>
-        <img class="treepic" alt="A round family tree of every bird species, with the ones you have seen lit up" src="${window.TreeCard ? TreeCard.BLANK : ""}">
+        <img class="treepic" alt="A round family tree of the species on the eBird/Clements checklist, with the ones you have seen lit up" src="${window.TreeCard ? TreeCard.BLANK : ""}">
       </div>
       <div class="chips">
-        <div class="chip"><b data-ts="species">&hellip;</b>of all bird species</div>
-        <div class="chip"><b data-ts="families">&hellip;</b>of bird families</div>
-        <div class="chip"><b data-ts="history">&hellip;</b>of their evolutionary history</div>
+        <div class="chip"><b data-ts="species">&hellip;</b>of the checklist's species</div>
+        <div class="chip"><b data-ts="families">&hellip;</b>of the tree's families</div>
+        <div class="chip"><b data-ts="history">&hellip;</b>of the tree's branch length</div>
       </div>
       <a class="btn go" href="/birdfamilytree/" data-html2canvas-ignore>View your bird tree globe</a>
       <div class="mark">Birding Wrapped · All Years</div>
