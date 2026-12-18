@@ -26,3 +26,7 @@ A visitor's CSV is parsed in their browser and is never uploaded. The only netwo
 ## Code licence
 
 The code in this repository (everything except the third party material above) is released under the MIT licence in `LICENSE`.
+
+## Bird Family Tree
+
+`site/birdfamilytree/` is a copy of the [Bird Family Tree](https://github.com/himanshugupta2312/birdfamilytree) page. Its credits (AvesData tree, McTavish et al. 2025, CC BY 4.0, and the Clements names) are in its own `NOTICE.md` and in the About section of the page. Update the copy with `node tools/sync-tree.mjs`.

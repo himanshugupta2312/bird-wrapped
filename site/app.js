@@ -347,6 +347,7 @@ function analyze(rows, year) {
   else persona = { name: "The Steady Observer", why: "You show up, you look up, you write it down." };
 
   return {
+    lifeBirds: [...new Map(obs.map((o) => [o.b.i, o.b])).values()],
     places: [...placeCount.entries()].sort((a, b) => b[1] - a[1]), noSticker, firstRow, byIdx: new Map(species.map((e) => [e.b.i, e])), life, topCountries, lifeBefore, lifeTotal: lifeBefore + lifers.length,
     year, undated, isIn: inY, inYear: undated ? "with no known date" : "in " + year, yl: undated ? "Unknown date" : year, skipped, skipInfo, totalRows: allYearRows.length + (rows.dropped || []).filter((d) => inY(d.date)).length, nLists: lists.size, nSpecies: species.length, nBirds: birds,
     hours, km, nLocs: locCount.size, countries: countries.size, topLoc, species, byFreq, byCount, families,
@@ -574,6 +575,23 @@ function buildLifeSlides(s, mark, spBirds) {
       ${mark}
     </section>`);
 
+  out.push(`
+    <section class="slide t-night treecard">
+      <p class="k">Your birds on the tree</p>
+      <h2>Birds grouped by family</h2>
+      <div class="globe">
+        <iframe class="live" title="Your birds on a turning globe of the tree of life" tabindex="-1" loading="lazy" src="/birdfamilytree/?embed=1"></iframe>
+        <img class="treepic" alt="A round family tree of every bird species, with the ones you have seen lit up" src="${window.TreeCard ? TreeCard.BLANK : ""}">
+      </div>
+      <div class="chips">
+        <div class="chip"><b data-ts="species">&hellip;</b>of all bird species</div>
+        <div class="chip"><b data-ts="families">&hellip;</b>of bird families</div>
+        <div class="chip"><b data-ts="history">&hellip;</b>of their evolutionary history</div>
+      </div>
+      <a class="btn go" href="/birdfamilytree/" data-html2canvas-ignore>View your bird tree globe</a>
+      <div class="mark">Birding Wrapped · All Years</div>
+    </section>`);
+
   return out;
 }
 const sp0 = (e) => e.b;
@@ -775,7 +793,7 @@ function initSwipe() {
   let down = false, drag = false, sx = 0, sy = 0, st = 0, pid = null, w = 360;
   el.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (e.target.closest && e.target.closest("#bubble")) return; // taps on the bubble are handled by its click
+    if (e.target.closest && e.target.closest("#bubble, a.go")) return; // taps on the bubble and on the tree link are handled by its click
     if (slideEls.length < 2) return;
     down = true; drag = false; sx = e.clientX; sy = e.clientY; st = performance.now(); pid = e.pointerId;
     w = el.getBoundingClientRect().width || 360;
@@ -840,6 +858,7 @@ function mountSlides(html) {
   slidesVer++; rendered.clear();
   buildWalls();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildWalls);
+  if (CURRENT && window.TreeCard) TreeCard.fill($("slides").querySelector(".treecard"), CURRENT.lifeBirds);
   show(0, true);
   warmMasks();
 }
@@ -946,11 +965,15 @@ function fitStickers(orig, copy) {
 }
 async function capture(el) {
   await document.fonts?.ready;
+  if (window.TreeCard) await TreeCard.settled();
   await waitImages(el);
   const idx = slideEls.indexOf(el);
   return html2canvas(el, {
     scale: 3, useCORS: true, backgroundColor: null, logging: false,
     onclone: (doc) => {
+      // a live frame cannot be drawn into the picture, so the saved card shows the still tree instead
+      doc.querySelectorAll(".treecard .live").forEach((f) => { f.style.display = "none"; });
+      doc.querySelectorAll(".treecard .treepic").forEach((f) => { f.style.display = "block"; });
       const sc = doc.getElementById("scaler");
       if (sc) sc.style.transform = "none";
       // the copy would replay the entry animations from their first frame, which exports faded or missing text
@@ -1169,6 +1192,31 @@ function demoRows() {
   return rows;
 }
 
+/* ------------------------------------------------ hand-over to the tree page */
+
+// The tree page (/birdfamilytree/) is on the same address, so it can read this copy. It stays in this browser and is never sent anywhere.
+const HANDOFF = { db: "birding-wrapped", store: "handoff", key: "file" };
+function handoffDb() {
+  return new Promise((ok, no) => {
+    const q = indexedDB.open(HANDOFF.db, 1);
+    q.onupgradeneeded = () => q.result.createObjectStore(HANDOFF.store);
+    q.onsuccess = () => ok(q.result);
+    q.onerror = () => no(q.error);
+  });
+}
+async function saveHandoff(text, name, demo) {
+  try {
+    const db = await handoffDb();
+    db.transaction(HANDOFF.store, "readwrite").objectStore(HANDOFF.store).put({ text, name, demo: !!demo, saved: Date.now() }, HANDOFF.key);
+  } catch { /* storage blocked (private window): the tree page simply asks for the file */ }
+}
+async function forgetHandoff() {
+  try { (await handoffDb()).transaction(HANDOFF.store, "readwrite").objectStore(HANDOFF.store).delete(HANDOFF.key); } catch { /* nothing saved */ }
+}
+const csvCell = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+// The demo and pasted lists have no file, so make a small one with the same columns eBird uses.
+const rowsToCsv = (rows) => "Common Name,Scientific Name,Date\n" + rows.map((r) => [r.en, r.sci, r.date].map(csvCell).join(",")).join("\n");
+
 /* --------------------------------------------------------------- wiring */
 
 function setStatus(msg, err = false) {
@@ -1182,9 +1230,11 @@ async function handleFile(file) {
   setStatus("Reading " + file.name + "…");
   try {
     await loadBirds();
-    ROWS = parseEbird(await file.text());
+    const text = await file.text();
+    ROWS = parseEbird(text);
     isDemo = false;
     openViewer();
+    saveHandoff(text, file.name);
   } catch (e) {
     setStatus(e.message, true);
   }
@@ -1205,13 +1255,14 @@ function init() {
       ROWS = demoRows();
       isDemo = true;
       openViewer();
+      saveHandoff(rowsToCsv(ROWS), "the demo year", true);
     } catch (e) {
       setStatus(location.protocol === "file:" ? "Open this page through a local web server (see README), not directly from disk." : e.message, true);
     }
   });
 
   $("year").addEventListener("change", (e) => renderYear(e.target.value));
-  $("restart").addEventListener("click", () => { $("viewer").hidden = true; $("landing").hidden = false; setStatus(""); $("file").value = ""; });
+  $("restart").addEventListener("click", () => { forgetHandoff(); $("viewer").hidden = true; $("landing").hidden = false; setStatus(""); $("file").value = ""; });
   $("prev").addEventListener("click", () => show(cur - 1));
   $("next").addEventListener("click", () => show(cur + 1));
   // a tap on the card while a bubble is open only closes the bubble, it does not turn the page
@@ -1275,7 +1326,7 @@ function init() {
   $("pasteGo").addEventListener("click", async () => {
     const txt = $("pasteBox").value;
     if (!txt.trim()) { setStatus("Paste at least one bird name first.", true); return; }
-    try { await loadBirds(); ROWS = parsePasted(txt); openViewer(); }
+    try { await loadBirds(); ROWS = parsePasted(txt); openViewer(); saveHandoff(rowsToCsv(ROWS), "your pasted list"); }
     catch (e) { setStatus(e.message, true); }
   });
 
@@ -1313,3 +1364,37 @@ function init() {
 }
 
 init();
+
+// Coming back from the tree page: open the list that was loaded before, so nobody has to choose the file again.
+async function restoreFromTree() {
+  if (new URLSearchParams(location.search).get("from") !== "tree") return;
+  history.replaceState(null, "", location.pathname);
+  try {
+    const db = await handoffDb();
+    const saved = await new Promise((ok) => {
+      const r = db.transaction(HANDOFF.store).objectStore(HANDOFF.store).get(HANDOFF.key);
+      r.onsuccess = () => ok(r.result); r.onerror = () => ok(null);
+    });
+    if (!saved) return;
+    await loadBirds();
+    ROWS = parseEbird(saved.text);
+    isDemo = !!saved.demo;
+    openViewer();
+  } catch { /* nothing saved, or storage blocked: the landing page stays */ }
+  finally { document.documentElement.classList.remove("restoring"); }
+}
+restoreFromTree();
+
+// A notice about the tree page. It shows once the results are on screen, and once closed it stays closed on this device.
+{
+  const news = document.getElementById("news"), viewer = document.getElementById("viewer");
+  let closed = false;
+  try { closed = localStorage.getItem("treeNoticeClosed") === "1"; } catch { /* storage blocked: show it every time */ }
+  const sync = () => { news.hidden = closed || viewer.hidden; };
+  new MutationObserver(sync).observe(viewer, { attributes: true, attributeFilter: ["hidden"] });
+  sync();
+  document.getElementById("newsClose").addEventListener("click", () => {
+    closed = true; sync();
+    try { localStorage.setItem("treeNoticeClosed", "1"); } catch { /* ignore */ }
+  });
+}

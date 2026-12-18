@@ -14,6 +14,10 @@ Turn your eBird list into your year in birds, as story cards you can post on Ins
 - **Exports are 1080x1920 PNGs**, laid out inside Instagram's Story safe zones, with the birds drawn at their true proportions.
 - **Every number is explained.** A note under the cards lists what was left out and why, what was counted without a picture, and what has no known date.
 
+## Bird Family Tree
+
+The last card links to [/birdfamilytree/](https://birdwrapped.himanshugupta.art/birdfamilytree/), your list on the family tree of all birds (source: [birdfamilytree](https://github.com/himanshugupta2312/birdfamilytree)). It is copied into `site/birdfamilytree/` with `node tools/sync-tree.mjs`. Your file is kept in this browser only, so both pages can open it, and New file removes it.
+
 ## Inputs
 
 | Input | What you get |

@@ -21,8 +21,9 @@ http.createServer((req, res) => {
   const go = (to) => { res.writeHead(302, { location: to + u.search }); res.end(); };
   if (p === "/") return go("/wrapped");
   if (lookAlike(p)) return go("/wrapped");
+  if (p === "/birdfamilytree") return go("/birdfamilytree/");
   const url = p === "/wrapped" ? "/" : decodeURIComponent(p).replace(/^\/wrapped\//, "/");
-  const file = path.join(root, url === "/" ? "index.html" : url);
+  const file = path.join(root, url === "/" ? "index.html" : url.endsWith("/") ? url + "index.html" : url);
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("not found"); }
   res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream" });
   fs.createReadStream(file).pipe(res);

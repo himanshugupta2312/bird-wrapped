@@ -1,0 +1,111 @@
+/* Matches Birding Wrapped and himanshugupta.art: flat dark surfaces, Manrope, Geist Mono for data, moss accent. */
+:root{--bg:#0B0F12;--surface:#11171B;--raised:#182026;--line:#222C33;--fg:#E5E7EB;--mut:#9AA3AB;--moss:#4A6B5D;--moss-hi:#557A6B;--moss-text:#8DB3A1;--nav:68px;
+  --sans:"Manrope",system-ui,"Nirmala UI","Noto Sans Devanagari",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:400 15px/22px var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--moss-text)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:5;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;background:rgba(11,15,18,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:600 14px/20px var(--sans)}
+.brand .mark{width:28px;height:28px}
+.nav nav{display:flex;gap:20px}
+.nav nav a{color:var(--mut);text-decoration:none;font:600 14px/20px var(--sans)}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--fg)}
+@media (max-width:900px),(max-height:520px){.nav nav{display:none}}
+#ball{position:fixed;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 30%,#1c2730,#131b21 55%,#0e1418);border:1px solid var(--line)}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+header#top,header:not(.nav){position:fixed;left:16px;top:calc(var(--nav) + 12px);max-width:calc(100% - 392px);padding:12px 16px 16px;background:rgba(17,23,27,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px}
+h1{font:600 20px/28px var(--sans);letter-spacing:-.01em;margin:0 0 4px}
+#crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-left:-4px}
+#crumbs button{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;padding:4px}
+#crumbs button:hover{color:var(--fg)}
+#crumbs button[aria-current]{color:var(--fg)}
+#tools{position:fixed;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 420px)}
+.button{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 16px;font:600 14px/20px var(--sans);cursor:pointer;transition:background-color .2s,border-color .2s}
+.button:hover{background:var(--raised);border-color:var(--moss-hi)}
+.primary{background:var(--moss);border-color:var(--moss);color:#fff}
+.primary:hover{background:var(--moss-hi);border-color:var(--moss-hi)}
+.button:focus-within,.button:focus-visible,summary:focus-visible,#panel button:focus-visible,#crumbs button:focus-visible,#q:focus-visible{outline:2px solid var(--moss-text);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+#error{width:100%;margin:0;color:#e58b80}
+#source{width:100%;margin:0 0 2px;font-size:13px;color:var(--muted,#9aa7a0)}
+#source b{color:var(--fg);font-weight:500}
+.link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+#search{display:flex;gap:8px;margin-top:8px;width:288px;max-width:100%}
+#q{flex:1;min-width:0;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit}
+#q::placeholder{color:var(--mut)}
+#search .button{padding:8px 16px}
+#panel{position:fixed;right:16px;top:calc(var(--nav) + 12px);bottom:56px;width:320px;overflow:auto;padding:0 16px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-variant-numeric:tabular-nums}
+#panel h2{font:600 20px/28px var(--sans);letter-spacing:-.01em;margin:16px 0 4px}
+#panel h3{font:600 14px/20px var(--sans);color:var(--fg);margin:24px 0 8px}
+#panel p{margin:4px 0;color:var(--mut)}
+#panel ul{list-style:none;margin:6px 0;padding:0}
+#panel li button{position:relative;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--mut);font:inherit;padding:8px 2px 8px 16px;cursor:pointer}
+#panel li button::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%}
+#panel li button.seen{color:var(--fg)}
+#panel li button.seen::before{background:var(--moss-text)}
+#panel li button:hover{background:var(--raised)}
+.meter{height:4px;border-radius:2px;background:var(--line);margin:8px 0 16px}
+.meter i{display:block;height:100%;border-radius:2px;background:var(--moss-text)}
+#panel .art{display:block;width:100%;height:190px;object-fit:contain;margin-top:10px;background:#f1efe8;border-radius:8px}
+#panel .sci{font-style:italic}
+#panel .sighting{display:grid;border-left:2px solid var(--moss);padding:4px 0 4px 12px;margin:8px 0}
+#panel .sighting small,#panel .sighting span{color:var(--mut)}
+#panel .mine,#panel audio{display:block;width:100%;border-radius:8px;margin-bottom:6px}
+#panel a{color:var(--moss-text);text-underline-offset:3px}
+#panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0}
+#panel dt{color:var(--mut)}
+#panel dd{margin:0;font-family:var(--mono);font-size:13px}
+#tip{position:fixed;pointer-events:none;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:240px;z-index:6}
+#tip[hidden]{display:none}
+#about{position:fixed;right:16px;bottom:16px;width:320px;text-align:right;z-index:3}
+#about[open]{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-height:70vh;overflow:auto}
+#about summary{cursor:pointer;color:var(--mut)}
+#about p{color:var(--mut);font-size:13px;line-height:20px}
+#about .who{color:var(--fg);padding-bottom:8px;border-bottom:1px solid var(--line)}
+@media (max-width:900px),(max-height:520px){
+  header:not(.nav){left:8px;right:8px;max-width:none;padding:8px 12px 12px}
+  h1{font-size:16px;line-height:24px}
+  #panel{left:8px;right:8px;top:auto;bottom:118px;width:auto;height:26vh}
+  #panel.card{height:46vh;z-index:2}#panel .art{height:110px}
+  #tools{left:8px;right:8px;bottom:40px;max-width:none;gap:6px}
+  #tools .button{flex:1 1 0;min-width:0;padding:8px 4px;font-size:13px;text-align:center;white-space:nowrap}
+  #tools .long{display:none}
+  #source,#error{font-size:12px;line-height:16px}
+  #source{order:-1}#error:empty{display:none}
+  #about{right:8px;bottom:8px;width:calc(100% - 16px)}
+}
+#grip{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px),(max-height:520px){
+  #grip{display:flex;position:sticky;top:0;z-index:1;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;background:var(--surface);border:0;border-bottom:1px solid var(--line);color:var(--fg);font:600 14px/20px var(--sans);text-align:left;cursor:pointer}
+  #grip .caret{flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+  #panel.down{height:auto;overflow:hidden;padding-bottom:0}
+  #panel.down #body{display:none}
+  #panel.down #grip{border-bottom:0}
+  #panel.down .caret{transform:rotate(-135deg);margin-top:4px}
+  #panel{bottom:112px}
+}
+@media (max-width:900px),(max-height:520px){#body h2{display:none}#panel .art{margin-top:12px}}
+
+/* the bare globe, shown inside a Birding Wrapped card */
+html.embed .nav,html.embed header,html.embed #tools,html.embed #panel,html.embed #about,html.embed #source{display:none !important}
+.embed #stage{pointer-events:none}
+html.embed,html.embed body{background:transparent}
+@media (max-height:520px){
+  h1{display:none}
+  header:not(.nav){display:flex;align-items:center;gap:8px;padding:6px 12px}
+  #crumbs{flex:1;margin:0}
+  #search{flex:0 0 46%;margin:0;width:auto}
+}
+@media (max-width:340px){#tools .button{font-size:12px;padding:8px 2px}#tools .primary{flex-grow:1.5}.arr{display:none}}
+@media (max-height:520px) and (min-width:600px){
+  #tools{left:auto;right:8px;top:calc(var(--nav) + 8px);bottom:auto;width:200px;flex-direction:column;flex-wrap:nowrap}
+  #tools .button{flex:none}
+  header:not(.nav),#panel{right:220px}
+}
+
+body #stage,body #ball{transition:opacity .4s}
+body:not(.ready) #stage,body:not(.ready) #ball{opacity:0}
+#source[hidden]{display:block;visibility:hidden}   /* keeps its space, so showing it never moves the globe */

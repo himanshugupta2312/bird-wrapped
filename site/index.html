@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=Geist+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wrapped/style.css?v=18">
+<script>if (location.search.indexOf("from=tree") > -1) document.documentElement.className += " restoring";</script>
+<link rel="stylesheet" href="/wrapped/style.css?v=26">
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P43LNVNN');</script>
   </head>
@@ -18,6 +19,10 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P43LNVNN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <a class="skip" href="#main">Skip to content</a>
+<div id="news" class="news" hidden>
+  <a href="/birdfamilytree/"><b>New</b> See every bird you have recorded on a globe of the tree of life <span aria-hidden="true">&rarr;</span></a>
+  <button id="newsClose" class="news-x" type="button" aria-label="Dismiss this notice">&times;</button>
+</div>
 <header class="nav">
   <a class="brand" href="https://www.himanshugupta.art/" aria-label="Himanshu Gupta, home">
     <svg class="mark" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><circle cx="50" cy="50" r="44"/><path d="M50 67L21.45 83.48M35.28 58.5L6.73 42.02M35.28 41.5V8.54M50 33L78.55 16.52M64.72 41.5L93.27 57.98M64.72 58.5V91.46"/></g><path class="hex" d="M64.72 58.5L50 67L35.28 58.5V41.5L50 33L64.72 41.5Z"/></g></svg>
@@ -36,7 +41,7 @@
   <div class="hero">
     <p class="eyebrow">Birding Wrapped</p>
     <h1>Your year in birds, as story cards.</h1>
-    <p class="lede">Drop in your eBird data and get your new species, the countries they came from, your signature bird and your birding personality, as cards sized for Instagram Stories. Nothing is uploaded. Your file is read in this browser tab only.</p>
+    <p class="lede">Drop in your eBird data and get your new species, the countries they came from, your signature bird and your birding personality, as cards sized for Instagram Stories. Nothing is uploaded. Your file is read in your browser, and a copy stays in it so the tree page can use it. New file removes that copy.</p>
 
     <label id="drop" class="drop" tabindex="0">
       <input id="file" type="file" accept=".csv,text/csv" hidden>
@@ -99,6 +104,10 @@
   <p class="tip">Tip: tap any bird on a card to see its details.</p>
   <p id="vstatus" class="status" role="status"></p>
   <div id="skipbox" class="skipbox" hidden></div>
+  <div class="more">
+    <a class="btn ghost" href="/birdfamilytree/">Explore the bird globe</a>
+    <p>Your species on the tree of all birds.</p>
+  </div>
   <p class="cta">Like your cards? Share them and tag <a href="https://www.instagram.com/himanshuguptapro/" target="_blank" rel="noopener">@himanshuguptapro</a> on Instagram. I'd love to see your year.</p>
 </section>
 </main>
@@ -135,12 +144,13 @@
       <li>Not affiliated with eBird or the Cornell Lab of Ornithology. eBird is their service.</li>
     </ul>
     <p><a href="https://www.instagram.com/himanshuguptapro/" target="_blank" rel="noopener">Follow on Instagram</a> for more birds and field notes.</p>
-    <p>A personal, free project by Himanshu Gupta. Your data stays on your device and is never sent to a server. The stickers load from a public content network, which sees only the sticker file names.</p>
+    <p>A personal, free project by Himanshu Gupta. Your data stays on your device and is never sent to a server. A copy of the file you open is kept in this browser for the tree page until you choose New file. The stickers load from a public content network, which sees only the sticker file names.</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="/wrapped/app.js?v=28"></script>
+<script src="/wrapped/treecard.js?v=2"></script>
+<script src="/wrapped/app.js?v=36"></script>
 </body>
 </html>

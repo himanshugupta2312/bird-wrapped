@@ -73,8 +73,16 @@ try {
   ok(img.ok && (img.headers.get("content-type") || "").includes("image") && meta.count === (birds ? birds.rows.length : -1), "thumbnail sheet loads (" + meta.tile + "px tiles, " + meta.count + " species)");
 } catch (e) { ok(false, "thumbnail sheet: " + e.message); }
 
+// 3c. the Bird Family Tree page and its data ship with this site
+try {
+  const t = await get("/birdfamilytree/"), d = await get("/birdfamilytree/data/birds.js");
+  ok(t.ok && (t.headers.get("content-type") || "").includes("text/html") && d.ok, "/birdfamilytree/ and its data load (" + t.status + ", " + d.status + ")");
+  const bare = await fetch(base + "/birdfamilytree", { redirect: "manual" });
+  ok([301, 302, 307, 308].includes(bare.status) && (bare.headers.get("location") || "").endsWith("/birdfamilytree/"), "/birdfamilytree adds the slash (" + bare.status + ")");
+} catch (e) { ok(false, "bird family tree: " + e.message); }
+
 // 4. standalone safety: no link may point at a path that only exists on another site
-const internal = [...new Set([...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]))].filter((h) => !h.startsWith("/wrapped"));
+const internal = [...new Set([...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]))].filter((h) => !h.startsWith("/wrapped") && !h.startsWith("/birdfamilytree/"));   // /birdfamilytree/ ships in this same site
 ok(internal.length === 0, internal.length ? "links that only work on another site: " + internal.join(", ") : "no links depend on another site");
 
 // 5. the outside things the page needs (libraries, fonts, sticker images with CORS for the PNG export)
