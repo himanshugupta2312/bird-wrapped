@@ -173,7 +173,7 @@ function layout() {
     box.r = panel.left - m;
     block.push(rect("#about"));
   }
-  // Find the largest free circle, then prefer the spot nearest the middle of the free area among those almost as big.
+  // Find the largest free circle (it can be negative when the window is too small for everything), then prefer the spot nearest the middle of the free area among those almost as big.
   const spots = [];
   const steps = 48;
   for (let i = 0; i <= steps; i++) for (let j = 0; j <= steps; j++) {
@@ -186,7 +186,7 @@ function layout() {
     spots.push({ r, x, y, mid: Math.hypot(x - (box.l + box.r) / 2, y - (box.t + box.b) / 2) });
   }
   const top = Math.max(...spots.map(s => s.r));
-  const best = spots.filter(s => s.r >= top * 0.93).sort((a, b) => a.mid - b.mid)[0];
+  const best = spots.filter(s => s.r >= top - Math.abs(top) * 0.07).sort((a, b) => a.mid - b.mid)[0];
   const to = { R: Math.max(40, best.r * 0.94), x: best.x, y: best.y };
   if (settled) glide = to; else { R = to.R; cx = to.x; cy = to.y; }
   dirty = true;
@@ -442,10 +442,20 @@ function disc(art) {
 }
 const blank = disc(), sprites = new Map(), queue = [];
 let loading = 0;
+// Portraits are kept in the browser's cache storage, because GitHub only lets the plain HTTP cache hold them for 5 minutes.
+const store = window.caches ? caches.open("bird-art-v1").catch(() => null) : Promise.resolve(null);
+async function artFetch(url) {
+  const cache = await store;
+  const hit = cache && await cache.match(url).catch(() => null);
+  if (hit) return hit;
+  const res = await fetch(url);
+  if (res.ok && cache) cache.put(url, res.clone()).catch(() => {});
+  return res;
+}
 async function load1(path) {
   for (const base of ART) {
     try {
-      const res = await fetch(base + path);
+      const res = await artFetch(base + path);
       if (!res.ok) continue;
       const art = await createImageBitmap(await res.blob(), { resizeWidth: 160, resizeQuality: "medium" });
       sprites.set(path, { c: disc(art), t: performance.now() }); art.close(); dirty = true;

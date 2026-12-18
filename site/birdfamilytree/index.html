@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="nav">
@@ -17,14 +17,27 @@
     <svg class="mark" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><circle cx="50" cy="50" r="44"/><path d="M50 67L21.45 83.48M35.28 58.5L6.73 42.02M35.28 41.5V8.54M50 33L78.55 16.52M64.72 41.5L93.27 57.98M64.72 58.5V91.46"/></g><path class="hex" d="M64.72 58.5L50 67L35.28 58.5V41.5L50 33L64.72 41.5Z"/></g></svg>
     <span>Himanshu Gupta</span>
   </a>
-  <nav aria-label="Main">
+  <nav id="menu" aria-label="Main">
     <a href="https://birdwrapped.himanshugupta.art/">Birding Wrapped</a>
     <a href="https://www.himanshugupta.art/photography">Gallery</a>
     <a href="https://www.himanshugupta.art/vlogs">Field logs</a>
     <a href="https://www.himanshugupta.art/writing">Writing</a>
     <a href="https://www.himanshugupta.art/about">About</a>
   </nav>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+  </button>
 </header>
+<script>
+(function () {
+  var nav = document.querySelector(".nav"), b = nav.querySelector(".burger");
+  function set(open) { nav.classList.toggle("open", open); b.setAttribute("aria-expanded", open); }
+  b.addEventListener("click", function (e) { e.stopPropagation(); set(!nav.classList.contains("open")); });
+  document.addEventListener("click", function (e) { if (!nav.contains(e.target) || e.target.closest("nav a")) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); b.focus(); } });
+  window.addEventListener("resize", function () { set(false); });
+})();
+</script>
 <div id="ball"></div>
 <div id="stage" tabindex="0" role="application" aria-label="Sphere of all bird species. Arrow keys turn it, plus and minus zoom, Escape goes back a level.">
   <canvas id="gl"></canvas>
@@ -70,6 +83,6 @@
 </details>
 
 <script src="data/birds.js"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

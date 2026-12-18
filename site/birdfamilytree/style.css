@@ -10,7 +10,10 @@ a{color:var(--moss-text)}
 .nav nav{display:flex;gap:20px}
 .nav nav a{color:var(--mut);text-decoration:none;font:600 14px/20px var(--sans)}
 .nav nav a:hover,.nav nav a:focus-visible{color:var(--fg)}
-@media (max-width:900px),(max-height:520px){.nav nav{display:none}}
+.burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--fg);cursor:pointer}
+.burger:hover,.nav.open .burger{background:var(--raised)}
+.burger:focus-visible{outline:2px solid var(--moss-text);outline-offset:2px}
+@media (max-width:900px),(max-height:520px){.nav nav{display:none}.burger{display:inline-flex}.nav.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:calc(100% + 8px);right:12px;min-width:200px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.nav.open nav a{padding:10px 12px;border-radius:8px}.nav.open nav a:hover{background:var(--raised)}}
 #ball{position:fixed;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 30%,#1c2730,#131b21 55%,#0e1418);border:1px solid var(--line)}
 #stage{position:fixed;inset:0;touch-action:none;cursor:grab}
 #stage:active{cursor:grabbing}
