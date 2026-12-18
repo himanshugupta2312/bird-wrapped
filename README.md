@@ -124,7 +124,7 @@ LICENSE          MIT, for the code
 
 ## Privacy
 
-The CSV is read in the browser tab and never sent anywhere. The page has no cookies, accounts or analytics. The only network requests are for the page itself, fonts (Google Fonts), two code libraries (html2canvas and JSZip from cdnjs) and the sticker images (jsDelivr), so those providers can see an IP address and which files were requested.
+The CSV is read in the browser tab and never sent anywhere. The page has no accounts. It counts visits with Vercel Web Analytics and Google Tag Manager, which can set cookies, and neither is sent your file or anything from it. The other network requests are for the page itself, fonts (Google Fonts), two code libraries (html2canvas and JSZip from cdnjs) and the sticker images (GitHub and jsDelivr), so those providers can see an IP address and which files were requested. A copy of the file you open is kept in your browser (IndexedDB) for the Bird Family Tree page until you choose New file.
 
 ## Attribution and licences
 

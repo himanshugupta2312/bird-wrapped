@@ -24,7 +24,7 @@ This is an independent personal project. It is not affiliated with or endorsed b
 
 ## Privacy
 
-A visitor's CSV is parsed in their browser and is never uploaded. The only network requests are for the page itself, fonts, the html2canvas library and the sticker image files.
+A visitor's CSV is parsed in their browser and is never uploaded. The page counts visits with Vercel Web Analytics and Google Tag Manager (which can set cookies); neither is sent the file or anything from it. The other network requests are for the page itself, fonts, the html2canvas and JSZip libraries and the sticker image files. A copy of the file is kept in the browser for the Bird Family Tree page until the visitor chooses New file.
 
 ## Code licence
 
