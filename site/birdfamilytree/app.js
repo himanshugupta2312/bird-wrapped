@@ -332,7 +332,7 @@ function highlights() {
   return out;
 }
 
-function panel() {
+function panel(keepSheet) {   // keepSheet: refresh the details without opening a folded sheet
   const t = focus.at(-1), loaded = mine().length;
   let out;
   if (!t && loaded) out = highlights();
@@ -362,7 +362,7 @@ function panel() {
   $("body").replaceChildren(...out);
   $("gripTitle").textContent = out.find(n => n.tagName === "H2")?.textContent || "Details";
   $("panel").scrollTop = 0;
-  sheet(true);   // new content opens the sheet again
+  if (!keepSheet) sheet(true);   // new content opens the sheet again
 }
 
 // ---------- Bird card ----------
@@ -632,7 +632,7 @@ function point(x, y) {
 
 const stage = $("stage"), pointers = new Map();
 let moved = 0, pinch = 0;
-const zoomBy = f => { target = null; goal = Math.min(40, Math.max(0.8, (goal || view.zoom) * f)); if (goal < 1.4 && focus.length) { focus = []; crumbs(); panel(); } dirty = true; };
+const zoomBy = f => { target = null; goal = Math.min(40, Math.max(0.8, (goal || view.zoom) * f)); if (goal < 1.4 && focus.length) { focus = []; crumbs(); panel(true); } dirty = true; };   // zooming out must not pop the sheet open
 const turn = (dx, dy) => {
   target = null;
   view.yaw -= dx / (R * view.zoom);
