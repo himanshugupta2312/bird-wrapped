@@ -406,7 +406,8 @@ function birdCard(b, loaded) {
     const media = b.records.flatMap(r => r.media);
     if (media.length) out.push(el("h3", `Your photos and recordings (${media.length})`),
       upload(media.at(-1), b.name),
-      el("a", "Open in Macaulay Library", { href: `https://macaulaylibrary.org/asset/${media.at(-1)}`, target: "_blank", rel: "noopener" }));
+      el("a", "Open in Macaulay Library", { href: `https://macaulaylibrary.org/asset/${media.at(-1)}`, target: "_blank", rel: "noopener" }),
+      el("p", `ML${media.at(-1)}, Macaulay Library, Cornell Lab of Ornithology. Shown only to you.`, { className: "credit" }));
   } else if (loaded) out.push(el("h3", "Not on your list yet"));
 
   const facts = [

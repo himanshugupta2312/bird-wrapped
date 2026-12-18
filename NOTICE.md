@@ -5,9 +5,8 @@ Birding Wrapped uses third party data and artwork. Keep this notice, and the cre
 | What | Source | Licence |
 |---|---|---|
 | Bird sticker illustrations | [huashu-bird-sticker](https://github.com/alchaincyf/huashu-bird-sticker) by alchaincyf (Huashu). AI generated artwork. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Taxonomy (orders, families, scientific names) and IUCN categories | AviList v2026, with IUCN categories from BirdLife International via AviList | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Taxonomy (orders, families, scientific and English names) and IUCN categories | AviList v2026, with IUCN categories from BirdLife International via AviList | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Body mass | AVONET | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| English bird names | IOC World Bird List 15.2, as packaged in huashu-bird-sticker | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
 ## Changes made
 
