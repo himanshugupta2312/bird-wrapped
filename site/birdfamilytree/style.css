@@ -55,6 +55,8 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 #panel .sci{font-style:italic}
 #panel .sighting{display:grid;border-left:2px solid var(--moss);padding:4px 0 4px 12px;margin:8px 0}
 #panel .sighting small,#panel .sighting span{color:var(--mut)}
+#panel .mine.pending{min-height:160px;background:var(--raised)}
+#panel .nomedia{margin:0 0 6px;padding:20px 16px;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--mut);font-size:13px;line-height:20px;text-align:center}
 #panel .credit{margin:4px 0 8px;font-size:12px;line-height:18px;color:var(--mut)}
 #panel .mine,#panel audio{display:block;width:100%;border-radius:8px;margin-bottom:6px}
 #panel a{color:var(--moss-text);text-underline-offset:3px}

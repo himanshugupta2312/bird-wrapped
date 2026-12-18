@@ -372,10 +372,19 @@ const day = d => /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(d + "T00:00:00").toLocal
 // The file itself, not Cornell's embed page, so none of that page's scripts run here.
 function upload(id, name) {
   const file = `https://cdn.download.ams.birds.cornell.edu/api/v2/asset/${id}`;
-  const img = el("img", "", { src: `${file}/640`, alt: `Your upload of ${name}`, className: "mine" });
-  // Sound recordings have no picture, so offer a player instead.
-  img.onerror = () => img.replaceWith(el("audio", "", { src: `${file}/mp3`, controls: true, preload: "none" }));
-  return img;
+  const box = el("div", "", { className: "media" });
+  // If Cornell does not serve the file, a quiet note keeps the card tidy; the link and credit under it still work.
+  const unavailable = () => box.replaceChildren(el("p", "Preview not available here. Open it on the Macaulay Library.", { className: "nomedia" }));
+  const img = el("img", "", { src: `${file}/640`, alt: `Your upload of ${name}`, className: "mine pending" });
+  img.onload = () => img.classList.remove("pending");
+  // Sound recordings have no picture, so offer a player instead; if that fails too, show the note.
+  img.onerror = () => {
+    const audio = el("audio", "", { src: `${file}/mp3`, controls: true, preload: "metadata" });
+    audio.onerror = unavailable;
+    box.replaceChildren(audio);
+  };
+  box.append(img);
+  return box;
 }
 
 function birdCard(b, loaded) {
